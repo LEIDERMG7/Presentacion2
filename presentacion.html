@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruta Salvaje — Presentación</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire: #FF3300;
+    --lava: #FF6600;
+    --acid: #CCFF00;
+    --dark: #0A0A0A;
+    --coal: #111111;
+    --ash: #1A1A1A;
+    --smoke: #2A2A2A;
+    --white: #F5F5F0;
+    --muted: #888;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    cursor: crosshair;
+    overflow-x: hidden;
+  }
+ 
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,51,0,0.3);
+  }
+.logo-nav{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    color: var(--fire);
+}
+
+.nav-logo{
+    width: 100px;
+    height: 70px;
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 12px rgba(255,102,0,.6));
+}
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul li a {
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--acid); }
+ 
+  /* SLIDES */
+  .slide {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 6rem 4rem 4rem;
+  }
+ 
+  /* ===== SLIDE 1 ===== */
+  #s1 { background: var(--dark); text-align: center; }
+  #s1::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 60%, rgba(255,51,0,0.18) 0%, transparent 70%),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,51,0,0.04) 60px),
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,51,0,0.04) 60px);
+    pointer-events: none;
+  }
+ 
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--acid);
+    border: 1px solid var(--acid);
+    padding: 0.35rem 1rem; margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+ 
+  .logo-wrap { margin-bottom: 1.5rem; animation: fadeUp 0.7s 0.1s ease both; }
+  .logo-icon {
+    display: inline-block; font-size: 5rem; line-height: 1;
+    filter: drop-shadow(0 0 30px var(--fire));
+    animation: pulse 2s ease-in-out infinite;
+  }
+ 
+  @keyframes pulse {
+    0%,100% { filter: drop-shadow(0 0 20px var(--fire)); }
+    50%      { filter: drop-shadow(0 0 50px var(--lava)); }
+  }
+ 
+  h1.brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 11rem);
+    line-height: 0.9; letter-spacing: 8px; color: var(--white);
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  h1.brand span { color: var(--fire); }
+ 
+  .tagline {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 700; letter-spacing: 6px; text-transform: uppercase;
+    color: var(--muted); margin-top: 1rem;
+    animation: fadeUp 0.9s 0.3s ease both;
+  }
+ 
+  .team-tag {
+    margin-top: 3rem;
+    display: flex; align-items: center; gap: 1rem;
+    animation: fadeUp 1s 0.5s ease both;
+  }
+  .team-tag .line { flex: 1; height: 1px; background: rgba(255,255,255,0.15); }
+  .team-tag span {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--muted);
+  }
+  .team-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; letter-spacing: 6px; color: var(--acid);
+    animation: fadeUp 1s 0.6s ease both;
+  }
+ 
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeIn 2s 1.5s ease both;
+  }
+  .scroll-hint::after {
+    content: ''; display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--fire), transparent);
+    animation: drip 1.5s ease-in-out infinite;
+  }
+  @keyframes drip { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.4)} }
+ 
+  /* ===== SLIDE 2 ===== */
+  #s2 { background: var(--coal); }
+  #s2::before {
+    content: '';
+    position: absolute; top: 0; right: 0; width: 50%; height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,51,0,0.08) 100%);
+    pointer-events: none;
+  }
+ 
+  .slide-num {
+    position: absolute; top: 7rem; left: 4rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem; line-height: 1;
+    color: rgba(255,255,255,0.04); pointer-events: none;
+  }
+ 
+  .section-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--fire);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 30px; height: 2px; background: var(--fire);
+  }
+ 
+  .s2-question {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15; color: var(--white); margin-bottom: 1rem;
+  }
+  .s2-question em {
+    font-style: normal; color: var(--fire);
+    position: relative; display: inline-block;
+  }
+  .s2-question em::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0;
+    height: 3px; background: var(--fire);
+  }
+ 
+  .s2-answer {
+    font-size: 1.1rem; font-weight: 600; line-height: 1.6;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 2.5rem;
+  }
+  .s2-answer strong { color: var(--acid); }
+ 
+  .pain-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+    width: 100%; max-width: 900px;
+  }
+  .pain-card {
+    background: var(--ash);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 1.5rem 1.2rem;
+    display: flex; flex-direction: column; align-items: flex-start; gap: .75rem;
+    transition: border-color .25s, transform .25s;
+  }
+  .pain-card:hover { border-color: var(--fire); transform: translateY(-4px); }
+  .pain-num {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--fire);
+  }
+  .pain-emoji { font-size: 2rem; line-height: 1; }
+  .pain-title {
+    font-size: 1rem; font-weight: 700;
+    color: var(--white); line-height: 1.3;
+  }
+ 
+  /* ===== SLIDE 3 ===== */
+  #s3 { background: var(--dark); }
+  #s3::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--fire), var(--acid), var(--fire));
+  }
+ 
+  .s3-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: .5rem;
+    display: flex; align-items: center; gap: .75rem;
+  }
+  .s3-label::before {
+    content: ''; display: block; width: 24px; height: 2px; background: var(--fire);
+  }
+  .s3-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1; letter-spacing: 4px; margin-bottom: .5rem;
+  }
+  .s3-title span { color: var(--fire); }
+  .s3-sub {
+    font-size: 1.1rem; font-weight: 600; line-height: 1.6;
+    color: rgba(255,255,255,0.6); margin-bottom: 2.5rem; max-width: 560px;
+  }
+  .s3-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    margin-bottom: 1.5rem; width: 100%; max-width: 1000px;
+  }
+  .feat {
+    background: var(--ash);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    padding: 1.5rem 1.2rem;
+    display: flex; flex-direction: column; gap: .6rem;
+    transition: border-color .25s, transform .25s;
+  }
+  .feat:hover { border-color: var(--fire); transform: translateY(-4px); }
+  .feat-icon {
+    font-size: 1.8rem; width: 44px; height: 44px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: .2rem;
+  }
+  .feat-icon.red   { background: rgba(255,51,0,.12); }
+  .feat-icon.teal  { background: rgba(0,200,150,.12); }
+  .feat-icon.blue  { background: rgba(50,130,255,.12); }
+  .feat-icon.amber { background: rgba(255,180,0,.12); }
+  .feat-tag {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 3px 10px;
+    border-radius: 999px; align-self: flex-start;
+  }
+  .feat-tag.red   { background: rgba(255,51,0,.15);   color: #FF6640; border: 1px solid rgba(255,51,0,.3); }
+  .feat-tag.teal  { background: rgba(0,200,150,.15);  color: #00C896; border: 1px solid rgba(0,200,150,.3); }
+  .feat-tag.blue  { background: rgba(50,130,255,.15); color: #5599FF; border: 1px solid rgba(50,130,255,.3); }
+  .feat-tag.amber { background: rgba(255,180,0,.15);  color: #FFB400; border: 1px solid rgba(255,180,0,.3); }
+  .feat-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; letter-spacing: 2px; color: var(--white);
+  }
+  .feat-role { font-size: 0.8rem; font-weight: 600; color: var(--muted); line-height: 1.4; }
+  .diff-row { display: flex; gap: .75rem; flex-wrap: wrap; max-width: 1000px; width: 100%; }
+  .diff-pill {
+    display: flex; align-items: center; gap: .5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 999px;
+    padding: .45rem 1rem;
+    font-size: 0.8rem; font-weight: 700;
+    color: rgba(255,255,255,0.6);
+  }
+  .diff-pill::before {
+    content: ''; display: block; width: 6px; height: 6px;
+    background: var(--acid); border-radius: 50%; flex-shrink: 0;
+  }
+ 
+  /* ===== SLIDE 4 ===== */
+  #s4 { background: var(--coal); }
+ 
+  .stack-layout { max-width: 1050px; width: 100%; }
+  .stack-header { margin-bottom: 3rem; }
+  .stack-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1; letter-spacing: 4px;
+  }
+  .stack-header h2 span { color: var(--acid); }
+ 
+  .stack-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+ 
+  .stack-group-title {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 5px;
+    text-transform: uppercase;
+    padding: 0.5rem 0; margin-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .stack-group-title.fe { color: var(--fire); }
+  .stack-group-title.be { color: var(--acid); }
+ 
+  .tech-list { display: flex; flex-direction: column; gap: 0.8rem; }
+  .tech-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--ash);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 1rem 1.2rem;
+    transition: transform .25s, border-color .25s;
+    cursor: default;
+  }
+  .tech-item:hover { transform: translateX(8px); }
+  .tech-item.fe:hover { border-color: var(--fire); }
+  .tech-item.be:hover { border-color: var(--acid); }
+ 
+  .tech-icon { font-size: 1.6rem; width: 2rem; text-align: center; }
+  .tech-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 2px; }
+  .tech-role { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+ 
+  .arch-bar {
+    margin-top: 2.5rem;
+    background: var(--ash);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .arch-step {
+    flex: 1; text-align: center;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 0.5rem;
+  }
+  .arch-step span { display: block; font-size: 1.2rem; margin-bottom: 0.3rem; }
+  .arch-step.fe  { color: var(--fire); }
+  .arch-step.api { color: var(--muted); }
+  .arch-step.be  { color: var(--acid); }
+  .arch-arrow { color: rgba(255,255,255,0.3); font-size: 1.5rem; padding: 0 0.5rem; }
+ 
+  /* FOOTER */
+  .footer-slide {
+    background: var(--dark); padding: 3rem;
+    text-align: center;
+    border-top: 1px solid rgba(255,51,0,0.2);
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; letter-spacing: 8px;
+    color: rgba(255,255,255,0.15);
+  }
+  .footer-brand span { color: rgba(255,51,0,0.4); }
+ 
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+ 
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+ 
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025; pointer-events: none; z-index: 999;
+  }
+</style>
+</head>
+<body>
+ 
+<nav>
+  <div class="logo-nav">
+    <img src="ChatGPT Image 1 jun 2026, 12_39_39 p.m..png" alt="Ruta Salvaje" class="nav-logo">
+    <span>RUTA SALVAJE</span>
+  </div>
+  <ul>
+    <li><a href="#s1">Inicio</a></li>
+    <li><a href="#s2">Problema</a></li>
+    <li><a href="#s3">Producto</a></li>
+    <li><a href="#s4">Stack</a></li>
+  </ul>
+</nav>
+ 
+ 
+<!-- SLIDE 1 — PORTADA -->
+<section class="slide" id="s1">
+  <div class="badge">Presentación del Proyecto</div>
+  <div class="logo-wrap">
+    <div class="logo-icon">🏔</div>
+  </div>
+  <h1 class="brand">RUTA <span>SALVAJE</span></h1>
+  <p class="tagline">Turismo de aventura — sin límites</p>
+  <div style="width:100%; max-width:500px; animation: fadeUp 0.9s 0.4s ease both;">
+    <div class="team-tag">
+      <div class="line"></div>
+      <span>Equipo</span>
+      <div class="line"></div>
+    </div>
+  </div>
+  <div class="team-name">DESARROLLO WEB</div>
+  <div class="scroll-hint">scroll</div>
+</section>
+ 
+ 
+<!-- SLIDE 2 — PITCH -->
+<section class="slide" id="s2">
+  <div class="slide-num">02</div>
+  <div style="max-width:900px; width:100%;">
+    <div class="section-label reveal">Elevator Pitch</div>
+    <h2 class="s2-question reveal">
+      ¿Quisiste reservar una aventura<br>y el proceso fue un <em>caos total?</em>
+    </h2>
+    <p class="s2-answer reveal">
+      Llamadas, WhatsApps, pagos sin confirmación…<br>
+      <strong>Ruta Salvaje lo resuelve.</strong>
+    </p>
+    <div class="pain-grid reveal">
+      <div class="pain-card">
+        <div class="pain-num">01</div>
+        <div class="pain-emoji">📞</div>
+        <div class="pain-title">Reservas por teléfono sin confirmación</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">02</div>
+        <div class="pain-emoji">💸</div>
+        <div class="pain-title">Pagos informales sin trazabilidad</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">03</div>
+        <div class="pain-emoji">📋</div>
+        <div class="pain-title">Gestión manual del operador</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- SLIDE 3 — PRODUCTO -->
+<section class="slide" id="s3">
+  <div class="slide-num">03</div>
+ 
+  <div style="max-width:1000px; width:100%;" class="reveal">
+    <p class="s3-label">El producto</p>
+    <h2 class="s3-title">LA <span>PLATAFORMA</span></h2>
+    <p class="s3-sub">
+      Digitaliza la experiencia completa de turismo de aventura,
+      desde la búsqueda hasta la confirmación.
+    </p>
+  </div>
+ 
+  <div class="s3-grid reveal">
+    <div class="feat">
+      <div class="feat-icon red">📅</div>
+      <span class="feat-tag red">Cliente</span>
+      <div class="feat-name">Reservas online</div>
+      <div class="feat-role">Elige, fecha y confirma en segundos</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon teal">🗂️</div>
+      <span class="feat-tag teal">Operador</span>
+      <div class="feat-name">Panel admin</div>
+      <div class="feat-role">Gestión de servicios, fechas y reservas</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon blue">🔐</div>
+      <span class="feat-tag blue">Seguridad</span>
+      <div class="feat-name">Autenticación</div>
+      <div class="feat-role">Roles diferenciados cliente / admin</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon amber">🗺️</div>
+      <span class="feat-tag amber">Catálogo</span>
+      <div class="feat-name">Actividades extremas</div>
+      <div class="feat-role">Búsqueda y filtrado del catálogo</div>
+    </div>
+  </div>
+ 
+  <div class="diff-row reveal">
+    <div class="diff-pill">Sin llamadas ni papel</div>
+    <div class="diff-pill">Responsivo y veloz</div>
+    <div class="diff-pill">100% digital</div>
+    <div class="diff-pill">Todo centralizado</div>
+  </div>
+</section>
+ 
+ 
+<!-- SLIDE 4 — STACK -->
+<section class="slide" id="s4">
+  <div class="slide-num">04</div>
+  <div class="stack-layout">
+    <div class="stack-header reveal">
+      <div class="section-label">Tecnología</div>
+      <h2>STACK <span>TÉCNICO</span></h2>
+    </div>
+    <div class="stack-cols">
+      <div class="stack-group reveal">
+        <div class="stack-group-title fe">— Frontend</div>
+        <div class="tech-list">
+          <div class="tech-item fe">
+            <div class="tech-icon">🌐</div>
+            <div class="tech-info">
+              <div class="tech-name">HTML5 + CSS3</div>
+              <div class="tech-role">Estructura y estilos base</div>
+            </div>
+          </div>
+          <div class="tech-item fe">
+            <div class="tech-icon">🅱️</div>
+            <div class="tech-info">
+              <div class="tech-name">Bootstrap 5</div>
+              <div class="tech-role">Sistema de grid y componentes UI</div>
+            </div>
+          </div>
+          <div class="tech-item fe">
+            <div class="tech-icon">⚡</div>
+            <div class="tech-info">
+              <div class="tech-name">JavaScript Vanilla</div>
+              <div class="tech-role">Interactividad y lógica cliente</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stack-group reveal">
+        <div class="stack-group-title be">— Backend</div>
+        <div class="tech-list">
+          <div class="tech-item be">
+            <div class="tech-icon">☕</div>
+            <div class="tech-info">
+              <div class="tech-name">Java</div>
+              <div class="tech-role">Lenguaje principal del servidor</div>
+            </div>
+          </div>
+          <div class="tech-item be">
+            <div class="tech-icon">🍃</div>
+            <div class="tech-info">
+              <div class="tech-name">Spring Boot</div>
+              <div class="tech-role">Framework REST API + seguridad</div>
+            </div>
+          </div>
+          <div class="tech-item be">
+            <div class="tech-icon">📄</div>
+            <div class="tech-info">
+              <div class="tech-name">Swagger / OpenAPI</div>
+              <div class="tech-role">Documentación interactiva de endpoints</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="arch-bar reveal">
+      <div class="arch-step fe">
+        <span>💻</span>
+        HTML / Bootstrap / JS
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step api">
+        <span>🔗</span>
+        REST API
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step be">
+        <span>⚙️</span>
+        Spring Boot / Java
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-step api">
+        <span>📖</span>
+        Swagger Docs
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<div class="footer-slide">
+  <div class="footer-brand">RUTA <span>SALVAJE</span></div>
+</div>
+ 
+ 
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+ 
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const logo = document.querySelector('.logo-icon');
+    if (logo) logo.style.transform = `translateY(${y * 0.1}px)`;
+  });
+</script>
+</body>
+</html>
